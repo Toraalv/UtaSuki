@@ -4,7 +4,7 @@ require("dotenv").config();
 const mariadb = require("mariadb");
 
 const pool = mariadb.createPool({
-	socketPath: "/run/mysqld/mysqld.sock",
+	socketPath: "/run/mariadbd/mysqld.sock",
 	user: process.env.DB_USER,
 	password: process.env.DB_PASS,
 	database: process.env.DB_NAME,
