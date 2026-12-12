@@ -1,26 +1,26 @@
 <script>
-	import SwayWindow from "$lib/SwayWindow.svelte";
-	import Alert from "$lib/Alert.svelte";
-	import Dialog from "$lib/Dialog.svelte";
-	import AnimatedDots from "$lib/AnimatedDots.svelte";
-	import TextCounter from "$lib/TextCounter.svelte";
-	import { LEN_LIMITS } from "$lib/globals.js";
+	import SwayWindow from "#lib/SwayWindow.svelte";
+	import Alert from "#lib/Alert.svelte";
+	import Dialog from "#lib/Dialog.svelte";
+	import AnimatedDots from "#lib/AnimatedDots.svelte";
+	import TextCounter from "#lib/TextCounter.svelte";
+	import { LEN_LIMITS } from "#lib/globals.js";
 	import { inputWarning, flightPopup, resultPopup } from "../snippets.svelte";
 
-	import { page } from "$app/stores";
+	import { page } from '$app/state';
 	import { enhance } from "$app/forms";
 	import { _ } from "svelte-i18n";
 
 	let { form } = $props();
 	let formRes = $state(undefined);
 
-	let publicCheckbox = $state($page.data.auth_info.profile.public);
-	let notesPublicCheckbox = $derived(publicCheckbox && $page.data.auth_info.profile.notes_public);
+	let publicCheckbox = $state(page.data.auth_info.profile.public);
+	let notesPublicCheckbox = $derived(publicCheckbox && page.data.auth_info.profile.notes_public);
 
 	// form feedback
-	let usernameInputVal = $state($page.data.auth_info.profile.username);
-	let usernameErr = $derived(usernameInputVal.length > LEN_LIMITS.USERNAME);
+	let usernameInputVal = $state(page.data.auth_info.profile.username);
 
+	let usernameErr = $derived(usernameInputVal.length > LEN_LIMITS.USERNAME);
 	let passwordInputVal = $state("");
 	let passwordErr = $derived(passwordInputVal.length > LEN_LIMITS.PASSWORD);
 
@@ -43,7 +43,7 @@
 		formRes = undefined;
 
 		return async ({ update, result }) => {
-			await update({ reset: false });
+			await update({ reset: false, navigate: false });
 			inFlight = false;
 			formRes = result.data;
 		};
@@ -92,7 +92,12 @@
 						autocomplete="off"
 						disabled={inFlight}
 					/>
-					<input type="hidden" name="public" value={publicCheckbox ? 1 : 0}>
+
+					<input
+						type="hidden"
+						name="public"
+						value={publicCheckbox ? 1 : 0}
+					/>
 				</td>
 			</tr>
 			<tr>
@@ -105,7 +110,12 @@
 						disabled={!publicCheckbox || inFlight}
 						autocomplete="off"
 					/>
-					<input type="hidden" name="notes_public" value={notesPublicCheckbox ? 1 : 0}>
+
+					<input
+						type="hidden"
+						name="notes_public"
+						value={notesPublicCheckbox ? 1 : 0}
+					/>
 				</td>
 			</tr>
 			<tr>
@@ -142,8 +152,9 @@
 	</table>
 </form>
 
-{@render flightPopup(inFlight, "info.saving", $_("info.saving"))} <!-- madness -->
-{@render resultPopup(formRes, $page.route.id)}
+{@render flightPopup(inFlight, "info.saving", $_("info.saving"))}
+<!-- madness -->
+{@render resultPopup(formRes, page.route.id)}
 
 {#if showDialog}
 	<!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions (makes form escapable)-->
@@ -159,8 +170,17 @@
 		action="/settings/?/deleteAccount"
 		use:enhance
 	>
-		<Dialog title="dialog.delete_account" victim={$page.data.auth_info.profile.username} onclick={(_this) => handleDialog(_this)}/>
-		<input type="hidden" name="id" value={$page.data.auth_info.id}>
+		<Dialog
+			title="dialog.delete_account"
+			victim={page.data.auth_info.profile.username}
+			onclick={(_this) => handleDialog(_this)}
+		/>
+
+		<input
+			type="hidden"
+			name="id"
+			value={page.data.auth_info.id}
+		/>
 	</form>
 {/if}
 <style>

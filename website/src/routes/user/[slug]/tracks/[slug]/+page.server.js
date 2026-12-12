@@ -1,5 +1,5 @@
-import { UtaSuki_API } from "$lib/api.js";
-import { page } from "$app/stores";
+import { UtaSuki_API } from "#lib/api.js";
+import { page } from "$app/state";
 
 const api = new UtaSuki_API();
 

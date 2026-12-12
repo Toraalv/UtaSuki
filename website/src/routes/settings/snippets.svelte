@@ -1,6 +1,6 @@
 <script module>
-	import Alert from "$lib/Alert.svelte";
-	import AnimatedDots from "$lib/AnimatedDots.svelte";
+	import Alert from "#lib/Alert.svelte";
+	import AnimatedDots from "#lib/AnimatedDots.svelte";
 
 	export { inputWarning, flightPopup, resultPopup };
 

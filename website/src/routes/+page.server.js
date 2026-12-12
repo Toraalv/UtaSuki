@@ -1,5 +1,5 @@
-import { UtaSuki_API } from "$lib/api.js";
-import { COOKIE_DICT } from "$lib/globals.js";
+import { UtaSuki_API } from "#lib/api.js";
+import { COOKIE_DICT } from "#lib/globals.js";
 import { fail, redirect } from "@sveltejs/kit";
 import fs from 'fs/promises';
 import path from 'path';

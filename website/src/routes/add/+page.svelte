@@ -1,11 +1,11 @@
 <script>
-	import SwayWindow from "$lib/SwayWindow.svelte";
-	import Alert from "$lib/Alert.svelte";
-	import AnimatedDots from "$lib/AnimatedDots.svelte";
-	import TextCounter from "$lib/TextCounter.svelte";
-	import { LEN_LIMITS } from "$lib/globals.js";
+	import SwayWindow from "#lib/SwayWindow.svelte";
+	import Alert from "#lib/Alert.svelte";
+	import AnimatedDots from "#lib/AnimatedDots.svelte";
+	import TextCounter from "#lib/TextCounter.svelte";
+	import { LEN_LIMITS } from "#lib/globals.js";
 
-	import { page } from "$app/stores";
+	import { page } from '$app/state';
 	import { enhance } from "$app/forms";
 	import { _ } from "svelte-i18n";
 
@@ -90,7 +90,12 @@
 	>
 		<div>
 			<label for="imageSelect">
-				<img src="/add_image_placeholder.webp" alt="input album" bind:this={image}>
+				<img
+					src="/add_image_placeholder.webp"
+					alt="input album"
+					bind:this={image}
+				/>
+
 				<input
 					type="file"
 					name="file"
@@ -114,9 +119,9 @@
 							>
 								{#each years as year}
 									{#if year == new Date().getFullYear()}
-										<option value="{year}" selected>{year}</option>
+										<option value={year} selected>{year}</option>
 									{:else}
-										<option value="{year}">{year}</option>
+										<option value={year}>{year}</option>
 									{/if}
 								{/each}
 							</select>
@@ -132,9 +137,9 @@
 							>
 								{#each months as month}
 									{#if month == new Date().getMonth()}
-										<option value="{month + 1}" selected>{$_(`months.${month}`)}</option>
+										<option value={month + 1} selected>{$_(`months.${month}`)}</option>
 									{:else}
-										<option value="{month + 1}">{$_(`months.${month}`)}</option>
+										<option value={month + 1}>{$_(`months.${month}`)}</option>
 									{/if}
 								{/each}
 							</select>

@@ -1,3 +1,3 @@
 <script>
-	import SwayWindow from "$lib/SwayWindow.svelte";
+	import SwayWindow from "#lib/SwayWindow.svelte";
 </script>

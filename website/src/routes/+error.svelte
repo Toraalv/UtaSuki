@@ -1,6 +1,6 @@
 <script>
-	import Alert from "$lib/Alert.svelte";
-	import SwayWindow from "$lib/SwayWindow.svelte";
+	import Alert from "#lib/Alert.svelte";
+	import SwayWindow from "#lib/SwayWindow.svelte";
 	import { page } from '$app/state';
 </script>
 

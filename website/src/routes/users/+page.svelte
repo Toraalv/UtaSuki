@@ -1,17 +1,20 @@
 <script>
-	import SwayWindow from "$lib/SwayWindow.svelte";
-	import Profile from "$lib/Profile.svelte";
-	import Alert from "$lib/Alert.svelte";
+	import SwayWindow from "#lib/SwayWindow.svelte";
+	import Profile from "#lib/Profile.svelte";
+	import Alert from "#lib/Alert.svelte";
 
-	import { page } from "$app/stores";
+	import { page } from '$app/state';
 	import { _ } from "svelte-i18n";
 </script>
 
-<SwayWindow title={$_("general.user_profiles")} altTitle={$_("general.user_profiles+")}>
-	{#if $page.data.code.split('.')[0] == "error"}
-		<Alert code={$page.data.code}/>
+<SwayWindow
+	title={$_("general.user_profiles")}
+	altTitle={$_("general.user_profiles+")}
+>
+	{#if page.data.code.split('.')[0] == "error"}
+		<Alert code={page.data.code} />
 	{:else}
-		{#each $page.data.data as user}
+		{#each page.data.data as user}
 			<a href="/user/{user.uid}">
 				<Profile
 					username={user.username}

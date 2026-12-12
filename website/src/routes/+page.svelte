@@ -1,12 +1,12 @@
 <script>
-	import SwayWindow from "$lib/SwayWindow.svelte";
-	import Alert from "$lib/Alert.svelte";
-	import Nav from "$lib/Nav.svelte";
-	import { ALBUM_PATH } from "$lib/globals.js";
+	import SwayWindow from "#lib/SwayWindow.svelte";
+	import Alert from "#lib/Alert.svelte";
+	import Nav from "#lib/Nav.svelte";
+	import { ALBUM_PATH } from "#lib/globals.js";
 
-	import { page } from "$app/stores";
+	import { page } from '$app/state';
 	import { _ } from "svelte-i18n";
-	import { version } from "$app/environment";
+	import { version } from '$app/env';
 
 	let { data } = $props();
 </script>
@@ -34,14 +34,26 @@
 
 	<div style="display:flex; flex-direction: column; min-width: 250px; max-width: 350px;">
 		<!---- ACTIVITY PANEL ---->
-		<SwayWindow title={$_("general.activity")} mainStyle="flex: 3 0 0;" contentStyle="padding: 0;">
-			{#if $page.data.code.split('.')[0] == "error"}
-				<Alert mainStyle="margin: 10px; position: absolute; top: 50%; transform: translateY(-50%);" code={$page.data.code}/>
+
+		<SwayWindow
+			title={$_("general.activity")}
+			mainStyle="flex: 3 0 0;"
+			contentStyle="padding: 0;"
+		>
+			{#if page.data.code.split('.')[0] == "error"}
+				<Alert
+					mainStyle="margin: 10px; position: absolute; top: 50%; transform: translateY(-50%);"
+					code={page.data.code}
+				/>
 			{:else}
 				<ul style="display:flex; flex-direction: column-reverse;">
 					{#each data.activities.data as activity}
 						<li class="activityContainer">
-							<img alt="cover" src={`${ALBUM_PATH}/${activity.cover}`}>
+							<img
+								alt="cover"
+								src={`${ALBUM_PATH}/${activity.cover}`}
+							/>
+
 							<!--<img alt="profile" src={CDN_ADDR + activity.pfp}>-->
 							<div class="activityContent">
 								<h4 title={activity.username}>

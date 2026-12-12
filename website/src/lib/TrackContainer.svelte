@@ -1,8 +1,8 @@
 <script>
-	import { UtaSuki_API } from "$lib/api.js";
-	import Dialog from "$lib/Dialog.svelte";
-	import TextCounter from "$lib/TextCounter.svelte";
-	import { ALBUM_PATH, LEN_LIMITS } from "$lib/globals.js";
+	import { UtaSuki_API } from "#lib/api.js";
+	import Dialog from "#lib/Dialog.svelte";
+	import TextCounter from "#lib/TextCounter.svelte";
+	import { ALBUM_PATH, LEN_LIMITS } from "#lib/globals.js";
 
 	import { _ } from "svelte-i18n";
 	import { enhance } from "$app/forms";

@@ -1,7 +1,7 @@
-import { COOKIE_DICT } from "$lib/globals.js";
-import { getCookie } from "$lib/helpers.js";
+import { COOKIE_DICT } from "#lib/globals.js";
+import { getCookie } from "#lib/helpers.js";
 
-import { browser } from "$app/environment";
+import { browser } from "$app/env";
 import { addMessages, init, register } from "svelte-i18n";
 
 const defaultLocale = "en";

@@ -1,13 +1,13 @@
 <script>
-	import { PFP_PATH } from "$lib/globals.js";
-	import { LEN_LIMITS } from "$lib/globals.js";
-	import NavButton from "$lib/NavButton.svelte";
-	import SwayWindow from "$lib/SwayWindow.svelte";
-	import Alert from "$lib/Alert.svelte";
-	import AnimatedDots from "$lib/AnimatedDots.svelte";
-	import { setLang } from "$lib/helpers.js";
+	import { PFP_PATH } from "#lib/globals.js";
+	import { LEN_LIMITS } from "#lib/globals.js";
+	import NavButton from "#lib/NavButton.svelte";
+	import SwayWindow from "#lib/SwayWindow.svelte";
+	import Alert from "#lib/Alert.svelte";
+	import AnimatedDots from "#lib/AnimatedDots.svelte";
+	import { setLang } from "#lib/helpers.js";
 
-	import { page } from "$app/stores";
+	import { page } from '$app/state';
 	import { _ } from "svelte-i18n";
 	import { enhance } from "$app/forms";
 
@@ -42,19 +42,46 @@
 		<h3 id="logoText">UtaSuki</h3>
 	</div>
 	<div class="navItem" style:justify-content="center">
-		<NavButton tabindex=1 active={$page.url.pathname == "/"} href="/">{$_("general.home")}</NavButton>
-		<NavButton tabindex=2 active={$page.url.pathname == "/users"} href="/users">{$_("general.users")}</NavButton>
-		{#if $page.data.auth_info?.authed}
-			<NavButton tabindex=3 active={$page.url.pathname.match("/user/" + $page.data.auth_info.profile.uid)} href={"/user/" + $page.data.auth_info.profile.uid}>{$_("general.user_tracks")}</NavButton>
-			<NavButton tabindex=4 active={$page.url.pathname == "/add"} href="/add">{$_("general.add_track")}</NavButton>
+		<NavButton
+			tabindex="1"
+			active={page.url.pathname == "/"}
+			href="/"
+		>{$_("general.home")}</NavButton>
+
+		<NavButton
+			tabindex="2"
+			active={page.url.pathname == "/users"}
+			href="/users"
+		>{$_("general.users")}</NavButton>
+
+		{#if page.data.auth_info?.authed}
+			<NavButton
+				tabindex="3"
+				active={page.url.pathname.match("/user/" + page.data.auth_info.profile.uid)}
+				href={"/user/" + page.data.auth_info.profile.uid}
+			>{$_("general.user_tracks")}</NavButton>
+
+			<NavButton
+				tabindex="4"
+				active={page.url.pathname == "/add"}
+				href="/add"
+			>{$_("general.add_track")}</NavButton>
 		{/if}
 	</div>
-	{#if $page.data.auth_info?.authed}
+	{#if page.data.auth_info?.authed}
 		<div class="navItem">
 			<div id="profileDropdown">
 				<div id="profile">
-					<h3 title={$page.data.auth_info.profile.username} id="username">{$page.data.auth_info.profile.username}</h3>
-					<img id="pfp" alt="profile" src={`${PFP_PATH}/${$page.data.auth_info.profile.image}?${$page.data.auth_info.profile.image_ver}`}/>
+					<h3
+						title={page.data.auth_info.profile.username}
+						id="username"
+					>{page.data.auth_info.profile.username}</h3>
+
+					<img
+						id="pfp"
+						alt="profile"
+						src={`${PFP_PATH}/${page.data.auth_info.profile.image}?${page.data.auth_info.profile.image_ver}`}
+					/>
 				</div>
 				<div id="profileDropdownContent">
 					<ul>
@@ -67,14 +94,14 @@
 								method="POST"
 								use:enhance={() => {
 									return async ({ update }) => {
-										await update({ reset: true });
+										await update({ reset: true, navigate: false });
 										setLang("en");
 										document.documentElement.style.setProperty("--border_radius", "var(--default_border_radius)");
 										document.documentElement.style.setProperty("--body_margin", "var(--default_body_margin)");
 										document.documentElement.style.setProperty("--transition", "var(--default_transition)");
-										if ($page.route.id.match("/user/\\[slug]")?.length) {
-											document.documentElement.style.setProperty("--accent", $page.data.data.profile.accent);
-											document.documentElement.style.setProperty("--accent_text", $page.data.data.profile.accent_text);
+										if (page.route.id.match("/user/\\[slug]")?.length) {
+											document.documentElement.style.setProperty("--accent", page.data.data.profile.accent);
+											document.documentElement.style.setProperty("--accent_text", page.data.data.profile.accent_text);
 										} else {
 											document.documentElement.style.setProperty("--accent", "var(--default_accent)");
 											document.documentElement.style.setProperty("--accent_text", "var(--default_accent_text)");
@@ -86,9 +113,9 @@
 							>
 								<input
 									type="submit"
-									value="{$_("general.logout")}"
+									value={$_("general.logout")}
 									style="border: none; text-align: inherit; background-color: inherit;"
-								>
+								/>
 							</form>
 						</li>
 					</ul>
@@ -97,15 +124,34 @@
 		</div>
 	{:else}
 		<div class="navItem">
-			<NavButton tabindex=7 onclick={ () => showLogin = !showLogin } onkeypress={ () => showLogin = !showLogin } active={showLogin}>{$_("general.login_verb")}</NavButton>
-			<NavButton tabindex=8 active={$page.url.pathname == "/register"} href="/register">{$_("general.register_noun")}</NavButton>
+			<NavButton
+				tabindex="7"
+				onclick={() => showLogin = !showLogin}
+				onkeypress={() => showLogin = !showLogin}
+				active={showLogin}
+			>{$_("general.login_verb")}</NavButton>
+
+			<NavButton
+				tabindex="8"
+				active={page.url.pathname == "/register"}
+				href="/register"
+			>{$_("general.register_noun")}</NavButton>
 		</div>
 	{/if}
 </SwayWindow>
 
 {#if showLogin}
-	<div bind:this={overlay} onclick={(_this) => _this.target === overlay && hideLogin()} onkeydown={(e) => e.key == "Escape" && hideLogin()} class="overlay" role="button" tabindex=-1>
-		<div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -100%); z-index: 2; cursor: auto;">
+	<div
+		bind:this={overlay}
+		onclick={(_this) => _this.target === overlay && hideLogin()}
+		onkeydown={(e) => e.key == "Escape" && hideLogin()}
+		class="overlay"
+		role="button"
+		tabindex="-1"
+	>
+		<div
+			style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -100%); z-index: 2; cursor: auto;"
+		>
 			<SwayWindow
 				title={$_("general.login_verb")}
 				mainStyle="margin: 0; display: {loginFlight && "none"}"
@@ -121,7 +167,7 @@
 						loginFlight = true;
 
 						return async ({ update, result }) => {
-							await update({ reset: false });
+							await update({ reset: false, navigate: false });
 							loginFlight = false;
 							if (result.status == 200) {
 								showLogin = false;
@@ -129,11 +175,11 @@
 								document.documentElement.style.setProperty("--border_radius", result.data.data.settings.border_radius == "1" ? "var(--default_border_radius)" : 0);
 								document.documentElement.style.setProperty("--body_margin", result.data.data.settings.body_margin == "1" ? "var(--default_body_margin)" : 0);
 								document.documentElement.style.setProperty("--transition", result.data.data.settings.animations == "1" ? "var(--default_transition)" : 0);
-								if ($page.route.id.match("/user/\\[slug]")?.length) {
-									document.documentElement.style.setProperty("--accent", $page.data.data.profile.accent);
-									document.documentElement.style.setProperty("--accent_text", $page.data.data.profile.accent_text);
-									document.documentElement.style.setProperty("--opacity", $page.data.data.profile.opacity / 100);
-									document.documentElement.style.setProperty("--blur", $page.data.data.profile.blur);
+								if (page.route.id.match("/user/\\[slug]")?.length) {
+									document.documentElement.style.setProperty("--accent", page.data.data.profile.accent);
+									document.documentElement.style.setProperty("--accent_text", page.data.data.profile.accent_text);
+									document.documentElement.style.setProperty("--opacity", page.data.data.profile.opacity / 100);
+									document.documentElement.style.setProperty("--blur", page.data.data.profile.blur);
 								} else {
 									document.documentElement.style.setProperty("--accent", result.data.data.settings.accent == "" ? "var(--default_accent)" : result.data.data.settings.accent);
 									document.documentElement.style.setProperty("--accent_text", result.data.data.settings.accent_text == "" ? "var(--default_accent_text)" : result.data.data.settings.accent_text);
@@ -149,9 +195,8 @@
 				>
 					<table style="flex-grow: 1;">
 						<tbody>
-							<tr>
-								<td>{$_("general.email")}:</td>
-							</tr>
+							<tr><td>{$_("general.email")}:</td></tr>
+
 							<tr>
 								<td>
 									<input
@@ -166,9 +211,9 @@
 									/>
 								</td>
 							</tr>
-							<tr>
-								<td>{$_("settings.password")}:</td>
-							</tr>
+
+							<tr><td>{$_("settings.password")}:</td></tr>
+
 							<tr>
 								<td>
 									<input
@@ -182,9 +227,9 @@
 									/>
 								</td>
 							</tr>
-							<tr>
-								<td></td>
-							</tr>
+
+							<tr><td></td></tr>
+
 							<tr>
 								<td>
 									<input

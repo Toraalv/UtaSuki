@@ -1,4 +1,4 @@
-import { UtaSuki_API } from "$lib/api.js";
+import { UtaSuki_API } from "#lib/api.js";
 import { fail, redirect } from "@sveltejs/kit";
 
 const api = new UtaSuki_API();

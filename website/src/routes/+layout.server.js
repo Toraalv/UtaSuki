@@ -1,7 +1,7 @@
-import { UtaSuki_API } from "$lib/api.js";
-import { COOKIE_DICT } from "$lib/globals.js";
-import { browser } from "$app/environment";
-import "$lib/i18n";
+import { UtaSuki_API } from "#lib/api.js";
+import { COOKIE_DICT } from "#lib/globals.js";
+import { browser } from "$app/env";
+import "#lib/i18n/index.js";
 import { locale, waitLocale } from "svelte-i18n";
 
 const api = new UtaSuki_API();

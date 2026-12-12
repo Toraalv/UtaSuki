@@ -1,5 +1,5 @@
 <script>
-	import SwayWindow from "$lib/SwayWindow.svelte";
+	import SwayWindow from "#lib/SwayWindow.svelte";
 
 	import { _ } from "svelte-i18n";
 

@@ -1,13 +1,13 @@
 <script>
-	import SwayWindow from "$lib/SwayWindow.svelte";
-	import Alert from "$lib/Alert.svelte";
-	import AnimatedDots from "$lib/AnimatedDots.svelte";
-	import TextCounter from "$lib/TextCounter.svelte";
-	import { setLang } from "$lib/helpers.js";
-	import { BG_PATH, LEN_LIMITS } from "$lib/globals.js";
+	import SwayWindow from "#lib/SwayWindow.svelte";
+	import Alert from "#lib/Alert.svelte";
+	import AnimatedDots from "#lib/AnimatedDots.svelte";
+	import TextCounter from "#lib/TextCounter.svelte";
+	import { setLang } from "#lib/helpers.js";
+	import { BG_PATH, LEN_LIMITS } from "#lib/globals.js";
 	import { inputWarning, flightPopup, resultPopup } from "../snippets.svelte";
 
-	import { page } from "$app/stores";
+	import { page } from '$app/state';
 	import { enhance } from "$app/forms";
 	import { _, locale, locales } from "svelte-i18n";
 	import { onMount } from "svelte";
@@ -43,12 +43,12 @@
 		}
 	}
 
-	let borderRadiusCheckbox = $state($page.data.auth_info.profile.border_radius);
-	let bodyMarginCheckbox = $state($page.data.auth_info.profile.body_margin);
-	let animationsCheckbox = $state($page.data.auth_info.profile.animations);
+	let borderRadiusCheckbox = $state(page.data.auth_info.profile.border_radius);
+	let bodyMarginCheckbox = $state(page.data.auth_info.profile.body_margin);
+	let animationsCheckbox = $state(page.data.auth_info.profile.animations);
 
 	const hexRegex = /^#[0-9A-F]{6}$/i;
-	let userAccent = $page.data.auth_info.profile.accent;
+	let userAccent = page.data.auth_info.profile.accent;
 	let accentInputVal = $state(userAccent);
 	let accentPicker = $derived(userAccent == "" ? defaultAccent : userAccent);
 	let accentErr = $derived(accentInputVal.length > LEN_LIMITS.HEX_COLOR);
@@ -66,7 +66,7 @@
 		formRes = undefined;
 
 		return async ({ update, result }) => {
-			await update({ reset: false });
+			await update({ reset: false, navigate: false });
 			inFlight = false;
 			formRes = result.data;
 			bkgInput.value = null;
@@ -80,7 +80,13 @@
 				<td></td>
 				<td>
 					<label for="bkgSelect">
-						<img src={$page.data.auth_info.profile.bkg == null ? "/background_placeholder.png" : `${BG_PATH}/${$page.data.auth_info.profile.bkg}?${$page.data.auth_info.profile.bkg_ver}`} alt="input background" bind:this={bkg}>
+						<img
+							src={page.data.auth_info.profile.bkg == null
+								? "/background_placeholder.png"
+								: `${BG_PATH}/${page.data.auth_info.profile.bkg}?${page.data.auth_info.profile.bkg_ver}`}
+							alt="input background"
+							bind:this={bkg}
+						/>
 					</label>
 				</td>
 			</tr>
@@ -106,7 +112,7 @@
 						type="range"
 						min="0"
 						max="30"
-						value={$page.data.auth_info.profile.blur.slice(0, -2)}
+						value={page.data.auth_info.profile.blur.slice(0, -2)}
 						name="blur"
 						oninput={(_this) =>  document.documentElement.style.setProperty("--blur", _this.srcElement.value + "px")  }
 					/>
@@ -119,7 +125,7 @@
 						type="range"
 						min="40"
 						max="100"
-						value={$page.data.auth_info.profile.opacity}
+						value={page.data.auth_info.profile.opacity}
 						name="opacity"
 						oninput={(_this) =>  document.documentElement.style.setProperty("--opacity", _this.srcElement.value / 100)  }
 					/>
@@ -170,7 +176,12 @@
 						disabled={inFlight}
 						autocomplete="off"
 					/>
-					<input type="hidden" name="border_radius" value={borderRadiusCheckbox ? 1 : 0}>
+
+					<input
+						type="hidden"
+						name="border_radius"
+						value={borderRadiusCheckbox ? 1 : 0}
+					/>
 				</td>
 			</tr>
 			<tr>
@@ -184,7 +195,12 @@
 						disabled={inFlight}
 						autocomplete="off"
 					/>
-					<input type="hidden" name="body_margin" value={bodyMarginCheckbox ? 1 : 0}>
+
+					<input
+						type="hidden"
+						name="body_margin"
+						value={bodyMarginCheckbox ? 1 : 0}
+					/>
 				</td>
 			</tr>
 			<tr>
@@ -222,8 +238,10 @@
 							id="lightText"
 							value={defaultAccentText}
 							disabled={inFlight}
-							onclick={(_this) => { document.documentElement.style.setProperty('--accent_text', _this.target.value) }}
-							checked={$page.data.auth_info.profile.accent_text == defaultAccentText}
+							onclick={(_this) => {
+								document.documentElement.style.setProperty('--accent_text', _this.target.value);
+							}}
+							checked={page.data.auth_info.profile.accent_text == defaultAccentText}
 						/>
 						<label for="lightText">{$_("settings.light_text")}</label>
 					</div>
@@ -234,8 +252,10 @@
 							id="darkText"
 							value={defaultDarkText}
 							disabled={inFlight}
-							onclick={(_this) => { document.documentElement.style.setProperty('--accent_text', _this.target.value) }}
-							checked={$page.data.auth_info.profile.accent_text == defaultDarkText}
+							onclick={(_this) => {
+								document.documentElement.style.setProperty('--accent_text', _this.target.value);
+							}}
+							checked={page.data.auth_info.profile.accent_text == defaultDarkText}
 						/>
 						<label for="darkText">{$_("settings.dark_text")}</label>
 					</div>
@@ -252,7 +272,12 @@
 						disabled={inFlight}
 						autocomplete="off"
 					/>
-					<input type="hidden" name="animations" value={animationsCheckbox ? 1 : 0}>
+
+					<input
+						type="hidden"
+						name="animations"
+						value={animationsCheckbox ? 1 : 0}
+					/>
 				</td>
 			</tr>
 		</tbody>
@@ -265,21 +290,18 @@
 						type="submit"
 						style="padding: 2px 10px;"
 						value={$_("settings.save")}
-						disabled={
-							accentErr ||
-							(accentInputVal.length != 0 && !hexRegex.test(accentInputVal)) ||
-							inFlight
-						}
+						disabled={accentErr || accentInputVal.length != 0 && !hexRegex.test(accentInputVal) || inFlight}
 					/>
 				</td>
 			</tr>
 		</tbody>
 	</table>
-	<input type="hidden" name="remove_bkg" value={removeBkg}>
+	<input type="hidden" name="remove_bkg" value={removeBkg} />
 </form>
 
-{@render flightPopup(inFlight, "info.saving", $_("info.saving"))} <!-- madness -->
-{@render resultPopup(formRes, $page.route.id)}
+{@render flightPopup(inFlight, "info.saving", $_("info.saving"))}
+<!-- madness -->
+{@render resultPopup(formRes, page.route.id)}
 
 <style>
 	input[type="text"] {

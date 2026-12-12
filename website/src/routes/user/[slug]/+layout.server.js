@@ -1,4 +1,4 @@
-import { UtaSuki_API } from "$lib/api.js";
+import { UtaSuki_API } from "#lib/api.js";
 
 /** @type {import('./$types').PageServerLoad} */
 export async function load({ fetch, params, url }) {

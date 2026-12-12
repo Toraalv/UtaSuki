@@ -1,11 +1,11 @@
 <script>
-	import SwayWindow from "$lib/SwayWindow.svelte";
-	import Alert from "$lib/Alert.svelte";
-	import AnimatedDots from "$lib/AnimatedDots.svelte";
-	import TextCounter from "$lib/TextCounter.svelte";
-	import { LEN_LIMITS } from "$lib/globals.js";
+	import SwayWindow from "#lib/SwayWindow.svelte";
+	import Alert from "#lib/Alert.svelte";
+	import AnimatedDots from "#lib/AnimatedDots.svelte";
+	import TextCounter from "#lib/TextCounter.svelte";
+	import { LEN_LIMITS } from "#lib/globals.js";
 
-	import { page } from "$app/stores";
+	import { page } from '$app/state';
 	import { goto } from "$app/navigation";
 	import { enhance } from "$app/forms";
 	import { _ } from "svelte-i18n";
@@ -84,7 +84,12 @@
 	>
 		<div>
 			<label for="imageSelect">
-				<img src="/empty_profile_picture.webp" alt="profile" bind:this={image}>
+				<img
+					src="/empty_profile_picture.webp"
+					alt="profile"
+					bind:this={image}
+				/>
+
 				<input
 					type="file"
 					name="file"
@@ -99,9 +104,8 @@
 			<div style="flex-direction: column; padding-left: 20px; justify-content: space-between;">
 				<table>
 					<tbody>
-						<tr>
-							<td>{$_("settings.username")}:</td>
-						</tr>
+						<tr><td>{$_("settings.username")}:</td></tr>
+
 						<tr>
 							<td>
 								<input
@@ -117,9 +121,8 @@
 							</td>
 						</tr>
 						{@render inputWarning(usernameErr, "warning.too_long")}
-						<tr>
-							<td>{$_("general.email")}:</td>
-						</tr>
+						<tr><td>{$_("general.email")}:</td></tr>
+
 						<tr>
 							<td>
 								<input
@@ -135,9 +138,8 @@
 							</td>
 						</tr>
 						{@render inputWarning(emailErr, "warning.too_long")}
-						<tr>
-							<td>{$_("settings.password")}:</td>
-						</tr>
+						<tr><td>{$_("settings.password")}:</td></tr>
+
 						<tr>
 							<td style="position: relative;">
 								<input
@@ -184,9 +186,20 @@
 		</div>
 	{/if}
 	{#if form}
-		<a bind:this={popup} use:popupTimer class="overlay" onclick={() => hidePopup()} href={$page.status != 200 ? "/register" : "/"}>
-			<div style="position: absolute; top: 45%; left: 50%; transform: translate(-50%, -100%); z-index: 2;">
-				<Alert code={form.code} mainStyle="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -100%); z-index: 2; min-width: 20vw;"/>
+		<a
+			bind:this={popup}
+			use:popupTimer
+			class="overlay"
+			onclick={() => hidePopup()}
+			href={page.status != 200 ? "/register" : "/"}
+		>
+			<div
+				style="position: absolute; top: 45%; left: 50%; transform: translate(-50%, -100%); z-index: 2;"
+			>
+				<Alert
+					code={form.code}
+					mainStyle="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -100%); z-index: 2; min-width: 20vw;"
+				/>
 			</div>
 		</a>
 	{/if}

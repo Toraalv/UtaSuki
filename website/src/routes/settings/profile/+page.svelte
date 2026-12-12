@@ -1,13 +1,13 @@
 <script>
-	import SwayWindow from "$lib/SwayWindow.svelte";
-	import Alert from "$lib/Alert.svelte";
-	import AnimatedDots from "$lib/AnimatedDots.svelte";
-	import TextCounter from "$lib/TextCounter.svelte";
-	import { setLang } from "$lib/helpers.js";
-	import { PFP_PATH, LEN_LIMITS } from "$lib/globals.js";
+	import SwayWindow from "#lib/SwayWindow.svelte";
+	import Alert from "#lib/Alert.svelte";
+	import AnimatedDots from "#lib/AnimatedDots.svelte";
+	import TextCounter from "#lib/TextCounter.svelte";
+	import { setLang } from "#lib/helpers.js";
+	import { PFP_PATH, LEN_LIMITS } from "#lib/globals.js";
 	import { inputWarning, flightPopup, resultPopup } from "../snippets.svelte";
 
-	import { page } from "$app/stores";
+	import { page } from '$app/state';
 	import { enhance } from "$app/forms";
 	import { _, locale, locales } from "svelte-i18n";
 	import CodeMirror from "svelte-codemirror-editor";
@@ -36,13 +36,12 @@
 	}
 
 	// form feedback
-	let codemirror = $state($page.data.auth_info.profile.description);
-	let descriptionLen = $state($page.data.auth_info.profile.description.length);
+	let codemirror = $state(page.data.auth_info.profile.description);
+
+	let descriptionLen = $state(page.data.auth_info.profile.description.length);
 	let descriptionErr = $derived(descriptionLen > LEN_LIMITS.USER_DESC);
-
-	let descriptionPaddingCheckbox = $state($page.data.auth_info.profile.description_padding);
-	let descriptionCenterCheckbox = $state($page.data.auth_info.profile.description_center);
-
+	let descriptionPaddingCheckbox = $state(page.data.auth_info.profile.description_padding);
+	let descriptionCenterCheckbox = $state(page.data.auth_info.profile.description_center);
 	let inFlight = $state(false);
 </script>
 
@@ -55,7 +54,7 @@
 		formRes = undefined;
 
 		return async ({ update, result }) => {
-			await update({ reset: false });
+			await update({ reset: false, navigate: false });
 			inFlight = false;
 			formRes = result.data;
 		};
@@ -67,7 +66,11 @@
 				<td></td>
 				<td>
 					<label for="imageSelect">
-						<img src={`${PFP_PATH}/${$page.data.auth_info.profile.image}?${$page.data.auth_info.profile.image_ver}`} alt="input profile" bind:this={image}>
+						<img
+							src={`${PFP_PATH}/${page.data.auth_info.profile.image}?${page.data.auth_info.profile.image_ver}`}
+							alt="input profile"
+							bind:this={image}
+						/>
 					</label>
 				</td>
 			</tr>
@@ -96,7 +99,12 @@
 						disabled={inFlight}
 						autocomplete="off"
 					/>
-					<input type="hidden" name="description_padding" value={descriptionPaddingCheckbox ? 1 : 0}>
+
+					<input
+						type="hidden"
+						name="description_padding"
+						value={descriptionPaddingCheckbox ? 1 : 0}
+					/>
 				</td>
 			</tr>
 			<tr>
@@ -109,7 +117,12 @@
 						disabled={inFlight}
 						autocomplete="off"
 					/>
-					<input type="hidden" name="description_center" value={descriptionCenterCheckbox ? 1 : 0}>
+
+					<input
+						type="hidden"
+						name="description_center"
+						value={descriptionCenterCheckbox ? 1 : 0}
+					/>
 				</td>
 			</tr>
 			<tr>
@@ -122,11 +135,11 @@
 			bind:value={codemirror}
 			lang={markdown()}
 			theme={oneDark}
-			foldGutter=false
-			tabSize=4
-			closeBrackets=false
-			lineWrapping=true
-			autocompletion=false
+			foldGutter="false"
+			tabSize="4"
+			closeBrackets="false"
+			lineWrapping="true"
+			autocompletion="false"
 			onchange={(cm) => descriptionLen = cm.length + cm.split('\n').length - 1}
 			styles={{
 				"&": {
@@ -137,13 +150,29 @@
 					fontSize: "14px"
 				},
 			}}
-
 		/>
-		<TextCounter style="padding-top: 4px; height: initial;" length={descriptionLen} error={descriptionErr} maxLength={LEN_LIMITS.USER_DESC}/>
+
+		<TextCounter
+			style="padding-top: 4px; height: initial;"
+			length={descriptionLen}
+			error={descriptionErr}
+			maxLength={LEN_LIMITS.USER_DESC}
+		/>
+
 		{@render inputWarning(descriptionErr, $_("warning.too_long"))}
 	</div>
-	<span onclick={() => console.log(codemirror.length + codemirror.split('\n').length)} style="color: var(--d2_text); font-size: 10pt;"><i>{$_("settings.markdown")}</i></span>
-	<input type="hidden" name="description" value={codemirror}>
+
+	<span
+		onclick={() => console.log(codemirror.length + codemirror.split('\n').length)}
+		style="color: var(--d2_text); font-size: 10pt;"
+	><i>{$_("settings.markdown")}</i></span>
+
+	<input
+		type="hidden"
+		name="description"
+		value={codemirror}
+	/>
+
 	<table>
 		<tbody>
 			<tr>
@@ -152,14 +181,7 @@
 						type="submit"
 						style="padding: 2px 10px;"
 						value={$_("settings.save")}
-						disabled={
-							!imageHasChanged &&
-							descriptionPaddingCheckbox == $page.data.auth_info.profile.description_padding &&
-							descriptionCenterCheckbox == $page.data.auth_info.profile.description_center &&
-							codemirror == $page.data.auth_info.profile.description ||
-							inFlight ||
-							descriptionErr
-						}
+						disabled={!imageHasChanged && descriptionPaddingCheckbox == page.data.auth_info.profile.description_padding && descriptionCenterCheckbox == page.data.auth_info.profile.description_center && codemirror == page.data.auth_info.profile.description || inFlight || descriptionErr}
 					/>
 				</td>
 			</tr>
@@ -167,8 +189,9 @@
 	</table>
 </form>
 
-{@render flightPopup(inFlight, "info.saving", $_("info.saving"))} <!-- madness -->
-{@render resultPopup(formRes, $page.route.id)}
+{@render flightPopup(inFlight, "info.saving", $_("info.saving"))}
+<!-- madness -->
+{@render resultPopup(formRes, page.route.id)}
 
 <style>
 	td {

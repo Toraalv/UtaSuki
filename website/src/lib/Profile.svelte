@@ -1,6 +1,6 @@
 <script>
-	import { possessiveForm } from "$lib/i18n/names.js";
-	import { PFP_PATH } from "$lib/globals.js";
+	import { possessiveForm } from "#lib/i18n/names.js";
+	import { PFP_PATH } from "#lib/globals.js";
 
 	import { _ } from "svelte-i18n";
 

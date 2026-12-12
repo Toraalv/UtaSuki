@@ -1,4 +1,4 @@
-import { CDN_ADDR } from "$lib/globals.js";
+import { CDN_ADDR } from "#lib/globals.js";
 
 class UtaSuki_API {
 	constructor() {}

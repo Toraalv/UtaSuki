@@ -1,17 +1,16 @@
 <script>
-	import SwayWindow from "$lib/SwayWindow.svelte";
-	import { PFP_PATH } from "$lib/globals.js";
+	import SwayWindow from "#lib/SwayWindow.svelte";
+	import { PFP_PATH } from "#lib/globals.js";
 
-	import { page } from "$app/stores";
+	import { page } from '$app/state';
 	import { _ } from "svelte-i18n";
 </script>
 
 <SwayWindow title={$_("general.about_site")} contentStyle="display: flex; flex-direction: column; flex-grow: 1; align-items: center; justify-content: space-between">
 	<div style="display: flex; flex-direction: column; align-items: center; margin: 0 10px;">
 		<div style="display: flex;">
-			<a href="https://github.com/Toraalv">
-				<img src={`${PFP_PATH}/1.png`} alt="author">
-			</a>
+			<a href="https://github.com/Toraalv"><img src={`${PFP_PATH}/1.png`} alt="author" /></a>
+
 			<div id="bioInfo" style="margin-left: 20px">
 				<p>{$_("general.name")}: Toralv</p>
 				<p>{$_("general.email")}: <a href="mailto:utasuki.toralv.dev">utasuki@toralv.dev</a></p>
